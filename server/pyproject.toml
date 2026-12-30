@@ -1,0 +1,41 @@
+[project]
+name = "hyojason"
+version = "0.1.0"
+description = "A second look at suspicious texts, for Korean-speaking parents in the US"
+requires-python = ">=3.13"
+dependencies = [
+  "anthropic>=2.25",
+  "fastapi>=0.170",
+  "pillow>=13.0",
+  "pydantic-settings>=2.16",
+  "python-multipart>=0.0.37",
+  "uvicorn>=0.58",
+]
+
+[dependency-groups]
+dev = [
+  "mypy>=2.5",
+  "pytest>=9.2",
+  "ruff>=0.17",
+]
+
+[tool.uv]
+package = false
+
+[tool.mypy]
+strict = true
+files = ["hyojason"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["ARG", "B", "C4", "E", "F", "I", "N", "PT", "PTH", "RET", "RUF", "S", "SIM", "T20", "UP", "W"]
+ignore = ["RUF001"] # Korean characters are intentional
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]

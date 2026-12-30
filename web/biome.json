@@ -1,0 +1,14 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "files": { "includes": ["**", "!dist", "!src/api/schema.d.ts", "!test-results"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "complexity": { "noImportantStyles": "off" },
+      "correctness": { "useExhaustiveDependencies": "error" },
+      "style": { "noDescendingSpecificity": "off" }
+    }
+  },
+  "css": { "parser": { "cssModules": true } }
+}

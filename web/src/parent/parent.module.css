@@ -1,0 +1,105 @@
+/* Parents read everything one size larger. */
+.large {
+  height: 100%;
+  font-size: 19px;
+}
+
+.hero {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+}
+
+.hero svg {
+  width: min(240px, 60%);
+}
+
+.footnote {
+  color: var(--ink-faint);
+  font-size: 15px;
+}
+
+.error {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius-small);
+  background: var(--red-soft);
+  color: #a3171d;
+}
+
+/* Review */
+.preview {
+  align-self: center;
+  max-width: 100%;
+  max-height: 52cqh;
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.reading {
+  display: grid;
+  gap: 40px;
+  margin: auto 0;
+  text-align: center;
+}
+
+.scratched {
+  position: relative;
+}
+
+.scratched > :first-child {
+  max-height: 260px;
+  margin: 0 auto;
+  opacity: 0.6;
+}
+
+.scratched svg {
+  position: absolute;
+  top: 0;
+  right: -8px;
+  width: 190px;
+}
+
+/* Result */
+.result {
+  display: grid;
+  gap: 32px;
+}
+
+.verdict > :first-child {
+  margin-bottom: 22px;
+}
+
+.result h2 {
+  margin-bottom: 10px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.reasons {
+  display: grid;
+  gap: 14px;
+  counter-reset: reason;
+}
+
+.reasons li {
+  display: flex;
+  gap: 14px;
+  counter-increment: reason;
+}
+
+.reasons li::before {
+  content: counter(reason);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 16px;
+  font-weight: 700;
+}

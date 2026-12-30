@@ -1,0 +1,114 @@
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+:root {
+  color-scheme: only light; /* some phones would otherwise invert the colors at night */
+
+  --ink: #1b2029;
+  --ink-soft: #55606f;
+  --ink-faint: #717c8c;
+  --surface: #f3f5f8;
+  --line: #e7ebf0;
+
+  --blue: #2b62f0;
+  --blue-soft: #eaf0ff;
+  --red: #d9343a;
+  --red-soft: #ffe9e8;
+  --amber: #8a5a00;
+  --amber-soft: #fff1cc;
+  --green: #0b7a49;
+  --green-soft: #dcf4e8;
+
+  --radius-large: 28px;
+  --radius: 18px;
+  --radius-small: 12px;
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  #root {
+    height: 100dvh;
+  }
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Elements that appear one after another. See rise() in motion.ts. */
+.rise {
+  animation: rise 0.5s var(--spring) backwards;
+  animation-delay: calc(var(--order) * 60ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

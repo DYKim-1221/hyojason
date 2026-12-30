@@ -1,0 +1,29 @@
+.mark {
+  display: grid;
+  place-items: end center;
+  width: 104px;
+  height: 104px;
+  border-radius: 34px;
+  overflow: hidden;
+}
+
+.mark svg {
+  display: block;
+  width: 94%;
+}
+
+.scam {
+  background: #ffdcda;
+}
+
+.unsure {
+  background: #ffecba;
+}
+
+.ordinary {
+  background: #cfeedd;
+}
+
+.unread {
+  background: #e3e8ef;
+}

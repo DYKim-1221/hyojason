@@ -1,0 +1,6 @@
+/* A column in the middle of wide screens. Screens measure themselves against it, not the window. */
+#root {
+  container-type: size;
+  max-width: 30rem;
+  margin: 0 auto;
+}

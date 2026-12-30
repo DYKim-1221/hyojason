@@ -1,0 +1,49 @@
+.wave,
+.pop {
+  transform-origin: 50% 100%;
+}
+
+.wave {
+  animation: wave 2.6s ease-in-out infinite;
+}
+
+.pop {
+  animation: pop 0.7s var(--spring) backwards;
+}
+
+/* Upside down, with the handle reaching up and out of the screen. */
+.scratch {
+  overflow: visible;
+  animation: scratch 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes wave {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0);
+  }
+  10%,
+  30% {
+    transform: rotate(9deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(70%) rotate(-14deg);
+  }
+}
+
+@keyframes scratch {
+  from {
+    transform: rotate(172deg) translateY(-10%);
+  }
+  to {
+    transform: rotate(180deg) translateY(12%);
+  }
+}
