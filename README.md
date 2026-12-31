@@ -1,16 +1,17 @@
 # Hyojason (효자손)
 
-A second look at suspicious texts, for Korean-speaking parents in the US.
+A second look at suspicious texts, for parents in Korea.
 
 ![Three phone screens in Korean: choosing a screenshot of a text, confirming it, and the answer that it looks like a scam](docs/screens.webp)
 
-Scam texts arrive in English. A parent who reads Korean can't tell a fake delivery notice from a real one, so
-they ask their child, who is at work. Hyojason answers first:
+"Your parcel is on hold." "Mom, I broke my phone." Scam texts in Korea look like the ordinary ones that arrive
+every day. When a parent isn't sure, they ask their child, who is at work. Hyojason answers first:
 
 1. The parent picks a screenshot of the text.
-2. Claude reads it and explains it in Korean: what it says, whether it looks like a scam, and why.
+2. Claude reads it and explains it in plain Korean: what it wants, whether it looks like a scam, and why.
 
-A *hyojason* is a wooden back scratcher. The word means "a devoted child's hand".
+A *hyojason* is a wooden back scratcher. The word means "a devoted child's hand". Texts in English work too, for
+parents who live abroad.
 
 ## How a text is judged
 

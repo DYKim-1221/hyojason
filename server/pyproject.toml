@@ -1,7 +1,7 @@
 [project]
 name = "hyojason"
 version = "0.1.0"
-description = "A second look at suspicious texts, for Korean-speaking parents in the US"
+description = "A second look at suspicious texts, for parents in Korea"
 requires-python = ">=3.13"
 dependencies = [
   "anthropic>=2.25",

@@ -9,13 +9,13 @@ from hyojason.scam import Reading, Reason
 
 SCAM = Reading(
     is_message=True,
-    transcript="USPS: Your package is on hold due to an incomplete address. "
-    "Update it within 24 hours: usps-help.example.top",
+    transcript="[대한통운] 주소가 정확하지 않아 택배가 보류되었습니다. "
+    "24시간 안에 수정해 주세요: cj-help.example.top",
     summary="주소가 덜 적혀서 택배를 못 보낸다고 해요. 24시간 안에 링크를 눌러 고치라고 해요.",
     reasons=[
         Reason(
-            ko="우체국은 문자로 주소를 고치라고 하지 않아요.",
-            en="USPS doesn't ask you to fix an address by text.",
+            ko="모르는 번호로 왔어요.",
+            en="It came from an unknown number.",
         ),
         Reason(ko="급하다고 재촉해요.", en="It rushes you."),
     ],
