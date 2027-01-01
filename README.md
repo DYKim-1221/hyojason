@@ -19,9 +19,10 @@ The person who writes the input wants the app to be wrong, so it doesn't rely on
 
 - **Claude** calls it `scam`, `unsure` or `ordinary` ([prompt](server/hyojason/scam/prompt.md)). It gets the text as
   untrusted data, has no tools, and can only fill in a fixed form.
-- **[Rules](server/hyojason/scam/rules.py)** look for what code can check, such as a company's name in an address
-  that isn't the company's. They can turn `ordinary` into `unsure` and nothing else, because no list of real
-  addresses is complete enough to call something a scam. Links are judged by their address and never opened.
+- **[Rules](server/hyojason/scam/rules.py)** look for what code can check. A Korean text names its sender in
+  brackets, as in `[대한통운]`, so a link that doesn't belong to that sender is a red flag. They can turn `ordinary`
+  into `unsure` and nothing else, because no list of real addresses is complete enough to call something a scam.
+  Links are judged by their address and never opened.
 - **The screen** never says "safe". Even for an ordinary text, it says to ask a son or daughter before tapping a
   link, paying, or sending a code. If a picture can't be read, it says so.
 

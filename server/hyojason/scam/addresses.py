@@ -1,5 +1,7 @@
 """Whom scammers pretend to be, their real addresses, and other facts about addresses."""
 
+import re
+
 # The first address of each company is the one to show.
 KOREAN_COMPANIES = {
     "대한통운": ("cjlogistics.com", "cj.net", "doortodoor.co.kr"),
@@ -65,6 +67,15 @@ AGENCY_NAMES = (
     "dmv", "edd", "efine", "epost", "go[.-]kr", "gov", "gov24", "hometax", "irs", "medicare",
     "minwon", "minwon24", "nhis", "nts", "police", "ssa",
 )  # fmt: skip
+GOVERNMENT_SENDER = re.compile(
+    r"정부|국세청|홈택스|관세청|경찰|검찰|법원|우체국|우정사업|질병관리청|민원|건강검진|공단검진"
+)
+GOVERNMENT_NOTICE = re.compile(
+    r"과태료|범칙금|벌점|법규 ?위반|교통 ?위반|무단 ?투기|분리 ?수거 ?위반|소비 ?쿠폰"
+    r"|(검진|진단).{0,8}(통 ?지|보고|내 ?용|진단서)"
+    r"|(정부|재난|민생).{0,8}지원금|(국세|지방세|세금|건강보험).{0,6}환급",
+    re.DOTALL,
+)
 COMMON_ENDINGS = {
     "app", "biz", "bond", "buzz", "cc", "cfd", "click", "club", "cn", "co", "com", "cyou", "edu",
     "fun", "gd", "gl", "gov", "gy", "help", "icu", "info", "io", "kr", "life", "link", "live", "ly",

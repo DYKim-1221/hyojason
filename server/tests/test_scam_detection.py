@@ -72,6 +72,20 @@ def test_ordinary_links(link):
 
 
 @pytest.mark.parametrize(
+    ("text", "reason"),
+    [
+        ("[Web발신]\n[CJ대한통운] 주소 확인:yesi-juso.com", "원래: cjlogistics.com"),
+        ("(로젠택배) 배송 불가 http://1url.kr/abc", "원래: ilogen.com"),
+        ("[COINONE] 해외 로그인 www.coin0ne.com", "원래: coinone.co.kr"),
+        ("[경찰청교통민원24(이파인)] 위반 내용 utka.su/a", "go.kr"),
+        ("2026년 건강검진\n통지서 보기:a1.yesi-juso.wiki", "go.kr"),
+    ],
+)
+def test_a_link_has_to_belong_to_the_sender(text, reason):
+    assert reason in find_red_flags(text)[0].ko
+
+
+@pytest.mark.parametrize(
     "text",
     [
         "주소를 확인바랍니다.cj-help.co.kr에서",
@@ -97,7 +111,7 @@ def test_ordinary_texts(text):
     assert find_red_flags(text) == []
 
 
-@pytest.mark.parametrize("text", ["a", "a.", "a-", "http://"])
+@pytest.mark.parametrize("text", ["a", "a.", "a-", "http://", "["])
 def test_no_input_makes_the_rules_slow(text):
     start = time.perf_counter()
     find_red_flags(text * (20_000 // len(text)))

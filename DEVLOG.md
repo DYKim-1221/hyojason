@@ -16,6 +16,24 @@ Hyojason is released in small steps, so that each one can be read and tried on i
 - [ ] A server on the internet
 - [ ] The first families
 
+## Day 3 · January 1, 2027
+
+<img src="docs/log/day-03.webp" width="559" alt="Before and after: the first reason now names the fake address, and the real one, cjlogistics.com">
+
+**Added**
+
+- A check that doesn't depend on Claude: when a link has a company's name in an address that isn't the company's,
+  the answer says so and shows the real one. It knows Korea's big couriers, banks and card companies, and some
+  from elsewhere. No link is ever opened.
+- The check can turn "ordinary" into "unsure" and nothing else, because no list of real addresses is complete.
+- Texts in Korea start with the sender's name in brackets. When a text says "[대한통운]" but its link goes somewhere
+  else, that is now a reason to doubt it. So is a fine or another government notice whose link doesn't end in
+  go.kr.
+
+**Needed next**
+
+- Links that hide where they go, such as bit.ly
+
 ## Day 2 · December 31, 2026
 
 <img src="docs/log/day-02.webp" width="820" alt="Yesterday a text in English, today one in Korean, and the answer about it">
