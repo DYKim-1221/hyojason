@@ -15,11 +15,15 @@ parents who live abroad.
 
 ## How a text is judged
 
-Claude calls it `scam`, `unsure` or `ordinary` ([prompt](server/hyojason/scam/prompt.md)). The person who wrote the
-text may want to fool it, so it gets the text as untrusted data, has no tools, and can only fill in a fixed form.
+The person who writes the input wants the app to be wrong, so it doesn't rely on any single part.
 
-The screen never says "safe". Even for an ordinary text, it says to ask a son or daughter before tapping a link,
-paying, or sending a code. If Claude can't read a picture, it says so.
+- **Claude** calls it `scam`, `unsure` or `ordinary` ([prompt](server/hyojason/scam/prompt.md)). It gets the text as
+  untrusted data, has no tools, and can only fill in a fixed form.
+- **[Rules](server/hyojason/scam/rules.py)** look for what code can check, such as a company's name in an address
+  that isn't the company's. They can turn `ordinary` into `unsure` and nothing else, because no list of real
+  addresses is complete enough to call something a scam. Links are judged by their address and never opened.
+- **The screen** never says "safe". Even for an ordinary text, it says to ask a son or daughter before tapping a
+  link, paying, or sending a code. If a picture can't be read, it says so.
 
 ## Run it
 
@@ -37,7 +41,7 @@ Open http://localhost:8000. There are no accounts and no limits yet, so keep it 
 
 ```
 server/                  FastAPI
-  hyojason/scam/         reads the picture, asks Claude, decides what to tell the parent. Start here.
+  hyojason/scam/         detector.py combines Claude's verdict with the rules. Start here.
   tests/                 run without a key. Claude is replaced by a stand-in.
 web/                     React, TypeScript, Vite
   src/parent/            the three screens

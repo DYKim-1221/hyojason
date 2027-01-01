@@ -1,10 +1,16 @@
-"""Decide what to tell a parent about a message."""
+"""Decide what to tell a parent about a message.
+
+Claude judges the message. The rules can only raise an "ordinary" verdict to "unsure", because
+Claude can be fooled by text written to fool it, and no list of rules is complete enough to call
+something a scam.
+"""
 
 import enum
 import logging
 from dataclasses import dataclass
 
 from .reader import Reader, ReaderError, Reading, Reason
+from .rules import find_red_flags
 
 MAX_REASONS = 3
 
@@ -30,9 +36,14 @@ def assess(reader: Reader | None, image: bytes) -> Assessment:
     reading = _read(reader, image) if reader else None
     if reading is None:
         return Assessment(Verdict.UNREAD, "", [])
+    red_flags = find_red_flags(reading.transcript)
     verdict = Verdict(reading.verdict)
-    reasons = [] if verdict == Verdict.ORDINARY else reading.reasons[:MAX_REASONS]
-    return Assessment(verdict, reading.summary, reasons)
+    reasons = red_flags
+    if verdict != Verdict.ORDINARY:
+        reasons = red_flags + reading.reasons
+    elif red_flags:
+        verdict = Verdict.UNSURE
+    return Assessment(verdict, reading.summary, reasons[:MAX_REASONS])
 
 
 def _read(reader: Reader, image: bytes) -> Reading | None:
